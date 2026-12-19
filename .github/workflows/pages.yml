@@ -1,1 +1,40 @@
+# GitHub execute cette recette a chaque envoi sur main/master, ou sur demande.
+# Garder ce fichier dans .github/workflows pour qu'il soit reconnu.
+name: Publier les webcomics
 
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # Les tests doivent reussir avant d'actualiser le catalogue et de publier.
+      - name: Tester la detection des chapitres
+        shell: pwsh
+        run: ./tools/Test-Catalog.ps1
+      - name: Actualiser les histoires et les planches
+        shell: pwsh
+        run: ./tools/Build-Catalog.ps1
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Publier le site
+        id: deployment
+        uses: actions/deploy-pages@v4
