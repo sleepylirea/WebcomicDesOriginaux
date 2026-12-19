@@ -1,0 +1,229 @@
+/* Apparence de la bibliotheque uniquement. Le style des histoires est dans leur propre dossier. */
+:root {
+  --background-top: #e1f2f9;
+  --background-bottom: #98d8eb;
+  --surface: #ffffff86;
+  --ink: #202020;
+  --muted: #444a6b;
+  --accent: #1f1f1f;
+  --corner-radius: 0.5rem;
+  --content-width: 66rem;
+}
+
+/* Couleurs appliquees quand la case Mode sombre est cochee. */
+:root[data-theme="dark"] {
+  --background-top: #445070;
+  --background-bottom: #2a3444;
+  --surface: #24272c86;
+  --ink: #f0eeee;
+  --muted: #c6c8d6;
+  --accent: #a8dfe9;
+}
+
+@font-face {
+  font-family: "Indira K";
+  src: url("Elegy-of-Blood/fonts/Indira_K.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: linear-gradient(var(--background-top), var(--background-bottom));
+  font-family: "Indira K", Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.site-header, .library {
+  width: 90%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+/* La case de theme et le nom occupent la premiere ligne ; le titre occupe la seconde. */
+.site-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1rem;
+  padding-block: 3rem 1.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.site-name {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+h1 {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.theme-toggle {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;
+  align-self: start;
+  justify-self: end;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.theme-toggle input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: inherit;
+}
+
+.theme-toggle input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.library {
+  padding-block: 2rem 3rem;
+}
+
+/* La grille accueille automatiquement les histoires ajoutees au catalogue. */
+.story-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-list > li {
+  min-width: 0;
+  max-width: 25rem;
+}
+
+.story-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  color: inherit;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--corner-radius);
+  text-decoration: none;
+  box-shadow: 4px 5px 0 #00000026;
+}
+
+.story-card:hover {
+  border-color: var(--accent);
+}
+
+.story-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.story-artwork {
+  position: relative;
+  box-sizing: content-box;
+  flex: none;
+  aspect-ratio: 4 / 3;
+  padding: 1rem;
+  border-bottom: 1px solid #7c7c7c;
+  background: var(--surface);
+}
+
+.story-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: inherit;
+  object-fit: contain;
+}
+
+.story-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.story-author, .story-languages {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.story-title {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+.story-languages {
+  margin-bottom: 1.5rem;
+}
+
+.story-action {
+  margin-top: auto;
+  color: var(--accent);
+  font-size: 1.125rem;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Fenetre haute : deux histoires par ligne, sans seuil de largeur en pixels. */
+@media (orientation: portrait) {
+  .site-header {
+    padding-top: 2rem;
+  }
+
+  .story-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .story-list > li {
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  .story-artwork {
+    padding: 0.5rem;
+  }
+
+  .story-details {
+    padding: 0.75rem;
+  }
+
+  .story-title {
+    font-size: 1.25rem;
+  }
+}

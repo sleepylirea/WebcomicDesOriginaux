@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Les histoires des originaux">
+  <title>Webcomics | Biblioth&egrave;que</title>
+  <!-- Appliquer le theme avant le CSS ; charger ensuite le catalogue avant l'affichage. -->
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/catalogue.js" defer></script>
+  <script src="js/library.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <label class="theme-toggle" for="darkMode">
+      <input type="checkbox" id="darkMode" role="switch">
+      <span>Mode sombre</span>
+    </label>
+    <p class="site-name">Les histoires des originaux</p>
+    <h1>Biblioth&egrave;que</h1>
+  </header>
+
+  <main class="library" aria-label="Histoires disponibles">
+    <!-- library.js remplit cette liste depuis le catalogue genere automatiquement. -->
+    <ul id="storyList" class="story-list"></ul>
+    <p id="emptyLibrary" hidden>Aucune histoire disponible pour le moment.</p>
+    <noscript>
+      <p><a href="Elegy-of-Blood/html/index.html">Lire Elegy of Blood</a></p>
+      <p><a href="Mon-s%C3%A9jour-chez-les-Montr%C3%A9liard/html/index.html">Lire Mon s&eacute;jour chez les Montr&eacute;liard</a></p>
+      <p><a href="Une-vie-apr%C3%A8s-l'autre/html/index.html">Lire Une vie apr&egrave;s l'autre</a></p>
+      <p><a href="Les-pages-perdues/html/index.html">Lire Les pages perdues</a></p>
+    </noscript>
+  </main>
+
+  <!-- Modele d'une histoire : une copie est creee pour chaque story.json detecte. -->
+  <template id="storyTemplate">
+    <li>
+      <a class="story-card">
+        <div class="story-artwork">
+          <img class="story-image" src="" alt="" width="800" height="600" decoding="async">
+        </div>
+        <div class="story-details">
+          <p class="story-author"></p>
+          <h2 class="story-title"></h2>
+          <p class="story-languages"></p>
+          <span class="story-action">Lire l'histoire</span>
+        </div>
+      </a>
+    </li>
+  </template>
+</body>
+</html>
