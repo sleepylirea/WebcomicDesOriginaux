@@ -1,0 +1,8 @@
+{
+  "title": "Mon séjour chez les Montréliard",
+  "author": "Amatis",
+  "image": "img/logo.png",
+  "languages": [
+    { "code": "FR", "name": "Fran\u00e7ais", "locale": "fr", "chapterLabel": "Chapitre" }
+  ]
+}
