@@ -1,0 +1,36 @@
+{
+  "FR": {
+    "archiveTitle": "Chapitres",
+    "archiveOrder": "Ordre Chronologique",
+    "aboutTitle": "À propos",
+    "summaryTitle": "Résumé",
+    "summary": "C'est l'histoire ...",
+    "authorTitle": "Auteure",
+    "author": "Amatis",
+    "charactersTitle": "Présentation des personnages",
+    "characters": [
+      {
+        "name": "Ysalina Valemir",
+        "image": "img/characters/MCf.png",
+        "paragraphs": [
+          "Âge : 18 ans",
+          "Anniversaire : 21 juin",
+          "Taille : 160 cm",
+          "Aime : Les étoiles, ses sœurs",
+          "N’aime pas : Le temple, se lever tôt",
+          "Elle est l’aînée d’une famille de trois enfants. Elle adore lire et contempler les étoiles le soir, ce qui fait qu’elle se couche souvent tard.",
+          "Elle déteste la cérémonie du Pacte du Zénith depuis qu’elle est jeune et a souvent essayé de ne pas y assister.",
+          "Elle aime beaucoup manger. Ses moments préférés de la journée sont les repas en famille.",
+          "Elle n’a jamais vu la mer et la plage, et rêve de visiter un désert.",
+          "Elle est surnommée Lina par ses sœurs.",
+          "Elle est devenue la 145e prêtresse du dieu Tharios."
+        ]
+      },
+      {
+        "name": "???",
+        "image": "img/characters/MCm.png",
+        "paragraphs": ["Personnage principal masculin", "Il ..."]
+      }
+    ]
+  }
+}
