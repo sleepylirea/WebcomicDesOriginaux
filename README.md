@@ -1,3 +1,5 @@
+Site pour moi et mon ami
+
 # La bibliotheque des webcomics
 
 ## Pour commencer
