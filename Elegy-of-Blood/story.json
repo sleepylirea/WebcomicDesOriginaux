@@ -1,0 +1,10 @@
+{
+  "title": "Elegy of Blood",
+  "author": "Amatis",
+  "image": "img/logo.png",
+  "languages": [
+    { "code": "FR", "name": "Fran\u00e7ais", "locale": "fr", "chapterLabel": "Chapitre" },
+    { "code": "ENG", "name": "English", "locale": "en", "chapterLabel": "Chapter" },
+    { "code": "ESP", "name": "Espa\u00f1ol", "locale": "es", "chapterLabel": "Cap\u00edtulo" }
+  ]
+}
