@@ -1,4 +1,4 @@
-Site pour moi et mon ami   
+Site pour moi et mon amie   
 URL : https://sleepylirea.github.io/WebcomicDesOriginaux/   
 
 # La bibliotheque des webcomics
