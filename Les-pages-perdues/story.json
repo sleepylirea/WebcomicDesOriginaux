@@ -1,0 +1,8 @@
+{
+  "title": "Les pages perdues",
+  "author": "Sleepy",
+  "image": "img/logo.png",
+  "languages": [
+    { "code": "FR", "name": "Fran\u00e7ais", "locale": "fr", "chapterLabel": "Chapitre" }
+  ]
+}

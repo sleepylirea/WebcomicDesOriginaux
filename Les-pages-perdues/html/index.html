@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <script src="../../js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les pages perdues</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="main-page">
+
+  <nav class="comic-toolbar" aria-label="Biblioth&egrave;que, langues et son">
+    <a class="library-return" href="../../index.html">&lt; Biblioth&egrave;que</a>
+    <div id="langSwitch">
+      <a href="archive.html?lang=FR" target="mainFrame">FRA</a>
+    </div>
+    <label class="sound-toggle" for="soundToggle">
+      <input type="checkbox" id="soundToggle" disabled title="Aucune musique disponible">
+      <span>Son</span>
+    </label>
+  </nav>
+
+  <!-- Musique des rubriques : le navigateur peut demander un clic avant de l'autoriser. -->
+  <div id="musicPlayer">
+    <audio id="bgMusic" loop></audio>
+  </div>
+
+  <!-- Ce cadre affiche les pages communes sans recharger le bandeau de langues. -->
+  <iframe src="archive.html?lang=FR" name="mainFrame" title="Les pages perdues - lecture et chapitres"></iframe>
+
+  <script>
+    const langSwitch = document.getElementById("langSwitch");
+    const iframe = document.querySelector("iframe[name='mainFrame']");
+    const music = document.getElementById("bgMusic");
+    const soundToggle = document.getElementById("soundToggle");
+    const toolbar = document.querySelector(".comic-toolbar");
+    const languageLinks = [...langSwitch.querySelectorAll("a")];
+    // Reprendre la langue de l'adresse si elle existe, sinon afficher le francais.
+    const selectedLanguage = new URL(location.href).searchParams.get("lang");
+    const initialLink = languageLinks.find((link) => new URL(link.href).searchParams.get("lang") === selectedLanguage);
+    if (initialLink) iframe.src = initialLink.href;
+    let currentPage = iframe.src;
+
+    function updateMusic() {
+      music.muted = !soundToggle.checked;
+      if (soundToggle.checked && !langSwitch.classList.contains("hidden")) {
+        music.play().catch(() => {});
+      } else {
+        music.pause();
+      }
+    }
+
+    soundToggle.addEventListener("change", updateMusic);
+
+    function showToolbar(visible) {
+      document.body.classList.toggle("toolbar-hidden", !visible);
+      toolbar.inert = !visible;
+    }
+
+    function measureToolbar() {
+      document.body.style.setProperty("--toolbar-height", `${toolbar.getBoundingClientRect().height}px`);
+    }
+
+    measureToolbar();
+    new ResizeObserver(measureToolbar).observe(toolbar);
+
+    function followFrameScroll() {
+      const frameWindow = iframe.contentWindow;
+      let previousPosition = frameWindow.scrollY;
+      let direction = 0;
+      let distance = 0;
+      showToolbar(true);
+      frameWindow.addEventListener("scroll", () => {
+        const scrollingElement = frameWindow.document.scrollingElement;
+        const maximum = Math.max(0, scrollingElement.scrollHeight - scrollingElement.clientHeight);
+        const position = Math.max(0, Math.min(frameWindow.scrollY, maximum));
+        const delta = position - previousPosition;
+        previousPosition = position;
+        if (position <= 8) {
+          showToolbar(true);
+          distance = 0;
+          return;
+        }
+        if (delta === 0) return;
+        const nextDirection = Math.sign(delta);
+        distance = nextDirection === direction ? distance + Math.abs(delta) : Math.abs(delta);
+        direction = nextDirection;
+        if (distance >= 12) {
+          showToolbar(direction < 0);
+          distance = 0;
+        }
+      }, { passive: true });
+      frameWindow.addEventListener("keydown", (event) => {
+        if (event.key === "Tab") showToolbar(true);
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Tab") showToolbar(true);
+    });
+
+    // Changer seulement la langue, en conservant la rubrique actuellement ouverte.
+    languageLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        const destination = new URL(currentPage);
+        destination.searchParams.set("lang", new URL(link.href).searchParams.get("lang"));
+        destination.searchParams.set("theme", document.documentElement.dataset.theme || "light");
+        iframe.src = destination.href;
+      });
+    });
+
+    iframe.addEventListener("load", () => {
+      try {
+        const url = iframe.contentWindow.location.href;
+        currentPage = url;
+        followFrameScroll();
+        // Memoriser la langue dans l'adresse du cadre principal et signaler le lien actif.
+        const activeLanguage = new URL(url).searchParams.get("lang") || "FR";
+        const shellUrl = new URL(location.href);
+        shellUrl.searchParams.set("lang", activeLanguage);
+        history.replaceState(null, "", shellUrl.href);
+        languageLinks.forEach((link) => {
+          if (new URL(link.href).searchParams.get("lang") === activeLanguage) {
+            link.setAttribute("aria-current", "true");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+        // Rubriques : langues visibles et musique autorisee si le navigateur l'accepte.
+        if (url.includes("archive.html") || url.includes("about.html") || url.includes("characters.html")) {
+          langSwitch.classList.remove("hidden");
+          iframe.classList.remove("fullscreen");
+          music.style.display = "block";
+          updateMusic();
+        } else {
+          // Lecture : masquer les langues et couper la musique pour garder les planches au calme.
+          langSwitch.classList.add("hidden");
+          iframe.classList.add("fullscreen");
+          music.pause();
+          music.currentTime = 0;
+          music.style.display = "none";
+        }
+        measureToolbar();
+      } catch(e) {
+        console.log(e);
+      }
+    });
+  </script>
+
+</body>
+</html>
